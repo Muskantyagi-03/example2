@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Letters For You 💌</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="paper_portraits.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="hearts-container">
+        <div class="heart">❤️</div>
+        <div class="heart">✨</div>
+        <div class="heart">🌸</div>
+        <div class="heart">💖</div>
+        <div class="heart">🎈</div>
+    </div>
+
+    <div class="music-overlay" id="musicOverlay">
+        <div class="music-box">
+            <h2>You received 4 special letters! 💌</h2>
+            <p>Turn up your volume and unlock the music</p>
+            <button class="nav-btn play-btn" onclick="startEverything()">Open Letters & Play Song 🎵</button>
+        </div>
+    </div>
+
+    <div class="main-container wide-container" id="mainContent" style="opacity: 0; pointer-events: none; transition: opacity 0.8s ease;">
+        <header class="hero-section">
+            <h1>Pick A Letter 💌</h1>
+            <p class="subtitle">Har ek lifafe mein ek pyari si memory chhupi hai...</p>
+        </header>
+
+        <div class="envelopes-grid romantic-envelope-wrapper">
+            
+            <div class="envelope-wrapper" onclick="openLetter('env1')">
+                <div class="envelope-real">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-front"></div>
+                    <div class="heart-sticker">❤️</div>
+                </div>
+                <div class="envelope-tag">Future Dreams</div>
+            </div>
+
+            <div class="envelope-wrapper" onclick="openLetter('env2')">
+                <div class="envelope-real">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-front"></div>
+                    <div class="heart-sticker">💕</div>
+                </div>
+                <div class="envelope-tag">Cute Moments</div>
+            </div>
+
+            <div class="envelope-wrapper" onclick="openLetter('env3')">
+                <div class="envelope-real">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-front"></div>
+                    <div class="heart-sticker">✨</div>
+                </div>
+                <div class="envelope-tag">Our Connection</div>
+            </div>
+
+            <div class="envelope-wrapper special-gold-env" onclick="openLetter('env4')">
+                <div class="envelope-real">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-front"></div>
+                    <div class="heart-sticker">🎁</div>
+                </div>
+                <div class="envelope-tag">Special Surprise</div>
+            </div>
+
+        </div>
+
+        <div class="popup-overlay" id="popupOverlay">
+            <div class="popup-content letter-paper-style">
+                <span class="close-btn" onclick="closePopup()">&times;</span>
+                
+                <div class="env-content" id="env1">
+                    <h3>Our understanding💙</h3>
+                    <p class="env-msg">"even though we are mile apart still we knew eachother in better ways❤️day by day our bond is getting stronger😍(ik i am not that understanding😁)"</p>
+                    <div class="popup-images single-image-layout">
+                        <img src="pic7.jpeg" alt="Love❤️">
+                    </div>
+                </div>
+
+                <div class="env-content" id="env2">
+                    <h3>ussss 🥰</h3>
+                    <p class="env-msg">"I just want we stay like this forever.💕you are mine ryt?"</p>
+                    <div class="popup-images single-image-layout">
+                        <img src="pic8.jpeg" alt="forever❤️">
+                    </div>
+                </div>
+
+                <div class="env-content" id="env3">
+                    <h3>Connected by Hearts ❤️</h3>
+                    <p class="env-msg">"Faasle raste mein hain dilon mein nahi, you have my whole heart forever & always."</p>
+                    <div class="popup-images single-image-layout">
+                        <img src="pic9.jpeg" alt="Connection Picture">
+                    </div>
+                </div>
+
+                <div class="env-content" id="env4">
+                    <h3>For You, Always 🎬</h3>
+                    <p class="env-msg">"A small compilation of how much you mean to me... ❤️"</p>
+                    <div class="popup-video-wrapper">
+                        <video id="popupVideo" controls width="100%">
+                            <source src="video1.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <nav class="story-links" style="margin-top: 50px;">
+            <a href="gallery.html" class="nav-btn">Back to Stack Gallery 📸</a>
+            <a href="index.html" class="nav-btn btn-secondary">Go to Start Screen</a>
+        </nav>
+    </div>
+
+    <script>
+        var bgMusic = document.getElementById('bgMusic');
+        var popupVideo = document.getElementById('popupVideo');
+
+        function startEverything() {
+            bgMusic.play().catch(function(error) {
+                console.log("Audio autoplay restricted: " + error);
+            });
+            document.getElementById('musicOverlay').style.display = 'none';
+            var mainContent = document.getElementById('mainContent');
+            mainContent.style.opacity = '1';
+            mainContent.style.pointerEvents = 'auto';
+        }
+
+        function openLetter(envId) {
+            var contents = document.querySelectorAll('.env-content');
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].style.display = 'none';
+            }
+            
+            document.getElementById(envId).style.display = 'block';
+            document.getElementById('popupOverlay').classList.add('active');
+
+            if(envId === 'env4') {
+                bgMusic.pause();
+                popupVideo.currentTime = 0;
+                popupVideo.play().catch(function(e){ console.log(e); });
+            }
+        }
+
+        function closePopup() {
+            document.getElementById('popupOverlay').classList.remove('active');
+            popupVideo.pause();
+            bgMusic.play().catch(function(e){ console.log(e); });
+        }
+    </script>
+
+</body>
+</html>

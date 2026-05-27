@@ -1,0 +1,628 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffe3e3 0%, #fbc2eb 100%);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #4a4a4a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.main-container {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(214, 48, 49, 0.15);
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    backdrop-filter: blur(8px);
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: #d63031;
+    font-size: 1.8rem;
+    margin-top: 0;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    font-style: italic;
+    color: #636e72;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.main-photo-wrapper {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    background-color: #fff;
+}
+
+.main-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.story-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nav-btn {
+    display: block;
+    padding: 12px 20px;
+    background: #ffffff;
+    color: #e84393;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 2px solid #e84393;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 10px rgba(232, 67, 147, 0.05);
+}
+
+.nav-btn:hover {
+    background: #e84393;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(232, 67, 147, 0.25);
+}
+
+/* --- CREATIVE 6-POLAROID STACK SYSTEM --- */
+
+.polaroid-stack {
+    position: relative;
+    height: 330px;
+    margin: 20px auto;
+    width: 100%;
+    max-width: 260px;
+}
+
+.polaroid {
+    position: absolute;
+    width: 100%;
+    background: #ffffff;
+    padding: 12px 12px 24px 12px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    text-decoration: none; /* Anchors ke text ka underline hatane ke liye */
+    display: block;
+}
+
+.polaroid-img-wrapper {
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+    border-radius: 2px;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.polaroid-text {
+    font-family: 'Georgia', serif;
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+/* Tedi-medi messy look pile positions */
+.card-one   { transform: rotate(-7deg) translate(-6px, 0px); z-index: 6; }
+.card-two   { transform: rotate(5deg) translate(6px, 4px); z-index: 5; }
+.card-three { transform: rotate(-3deg) translate(-2px, 8px); z-index: 4; }
+.card-four  { transform: rotate(8deg) translate(8px, 12px); z-index: 3; }
+.card-five  { transform: rotate(-5deg) translate(-4px, 16px); z-index: 2; }
+.card-six   { transform: rotate(2deg) translate(2px, 20px); z-index: 1; }
+
+/* Jab mouse upar jaye toh card sabse upar aa jaye aur sundar shadow dikhe */
+.polaroid:hover {
+    z-index: 20 !important;
+    box-shadow: 0 22px 40px rgba(232, 67, 147, 0.28);
+}
+
+/* Hover karne par different directions mein shake hokar spread hone ka code */
+.card-one:hover   { transform: rotate(-2deg) translate(-100px, -45px) scale(1.06); animation: shake 0.5s ease-in-out; }
+.card-two:hover   { transform: rotate(3deg) translate(100px, -40px) scale(1.06); animation: shake 0.5s ease-in-out; }
+.card-three:hover { transform: rotate(-4deg) translate(-110px, 110px) scale(1.06); animation: shake 0.5s ease-in-out; }
+.card-four:hover  { transform: rotate(4deg) translate(110px, 115px) scale(1.06); animation: shake 0.5s ease-in-out; }
+.card-five:hover  { transform: rotate(-1deg) translate(-25px, -115px) scale(1.06); animation: shake 0.5s ease-in-out; }
+.card-six:hover   { transform: rotate(2deg) translate(25px, 115px) scale(1.06); animation: shake 0.5s ease-in-out; }
+
+/* --- FALLING HEARTS ANIMATION SYSTEM --- */
+
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    top: -50px;
+    font-size: 26px;
+    animation: fall linear infinite;
+}
+
+.heart:nth-child(1) { left: 8%; animation-duration: 5s; animation-delay: 0s; }
+.heart:nth-child(2) { left: 22%; animation-duration: 7s; animation-delay: 1.5s; font-size: 18px; }
+.heart:nth-child(3) { left: 38%; animation-duration: 4.5s; animation-delay: 0.5s; font-size: 28px; }
+.heart:nth-child(4) { left: 52%; animation-duration: 6.5s; animation-delay: 2.5s; font-size: 22px; }
+.heart:nth-child(5) { left: 68%; animation-duration: 5.5s; animation-delay: 1s; }
+.heart:nth-child(6) { left: 78%; animation-duration: 8s; animation-delay: 3s; font-size: 16px; }
+.heart:nth-child(7) { left: 88%; animation-duration: 6s; animation-delay: 0s; font-size: 24px; }
+.heart:nth-child(8) { left: 95%; animation-duration: 7.5s; animation-delay: 2s; font-size: 20px; }
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Shake Animation Rule */
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+    75% { transform: rotate(-4deg); }
+    100% { transform: rotate(0deg); }
+}
+/* ==========================================================================
+   1. GLOBAL STYLES & BACKGROUND VIBES
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe6e6 0%, #ffb3d9 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Floating Background Hearts */
+.hearts-container {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: floatUp 6s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+.heart:nth-child(2) { left: 30%; animation-delay: 2s; font-size: 2rem; }
+.heart:nth-child(3) { left: 55%; animation-delay: 1s; }
+.heart:nth-child(4) { left: 75%; animation-delay: 3s; font-size: 1.8rem; }
+.heart:nth-child(5) { left: 90%; animation-delay: 0.5s; }
+
+@keyframes floatUp {
+    0% { transform: translateY(105vh) rotate(0deg) scale(1); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+}
+
+/* ==========================================================================
+   2. MUSIC AUTOPLAY OVERLAY (START SCREEN)
+   ========================================================================== */
+.music-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 240, 245, 0.95);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+}
+
+.music-box {
+    background: white;
+    padding: 40px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(232, 67, 147, 0.2);
+    border: 2px dashed #ffb3b3;
+    max-width: 450px;
+    width: 90%;
+}
+
+.music-box h2 {
+    color: #e84393;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.music-box p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* ==========================================================================
+   3. MAIN CONTENT ENGINE & GRID
+   ========================================================================== */
+.main-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 950px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.hero-section h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: #d63031;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+/* Realistic Romantic Grid Setup */
+.romantic-envelope-wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 25px;
+    padding: 20px max(10px, 2%);
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   4. INTERACTIVE 3D ENVELOPE DESIGN (AS SEEN IN VIDEO)
+   ========================================================================== */
+.envelope-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.envelope-wrapper:hover {
+    transform: translateY(-12px) scale(1.05);
+}
+
+.envelope-real {
+    position: relative;
+    width: 170px;
+    height: 115px;
+    background: #ffcccc; /* Soft base */
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 10px 25px rgba(232, 67, 147, 0.2);
+}
+
+/* Top Triangle Flap */
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 85px solid transparent;
+    border-right: 85px solid transparent;
+    border-top: 65px solid #ffb3b3; /* Darker pink top fold */
+    transform-origin: top;
+    transition: transform 0.4s ease;
+    z-index: 3;
+}
+
+/* Front Pockets Intersection */
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 85px solid #ffe6e6;
+    border-right: 85px solid #ffe6e6;
+    border-bottom: 60px solid #ffd1d1;
+    border-radius: 0 0 12px 12px;
+    z-index: 2;
+}
+
+/* Middle Heart Lock Sticker */
+.heart-sticker {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    z-index: 4;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.envelope-wrapper:hover .heart-sticker {
+    transform: translateX(-50%) scale(1.25) rotate(12deg);
+}
+
+/* Beautiful Label Tag below Envelopes */
+.envelope-tag {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #d63031;
+    background: #fff0f5;
+    padding: 5px 16px;
+    border-radius: 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+/* Special Pink/Gold Variant for Video Letter 4 */
+.special-gold-env .envelope-real { background: #ffb3d9; }
+.special-gold-env .envelope-flap { border-top-color: #ff80bf; }
+.special-gold-env .envelope-front {
+    border-left-color: #ffe6f2;
+    border-right-color: #ffe6f2;
+    border-bottom-color: #ffccd4;
+}
+.special-gold-env .envelope-tag {
+    background: #ffe6f2;
+    color: #e84393;
+    border: 1px dashed #e84393;
+}
+
+/* ==========================================================================
+   5. POP-UP OVERLAY & VINTAGE LETTER STYLING
+   ========================================================================== */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.popup-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Vintage Texture Letter Sheet (Reel Vibe) */
+.popup-content.letter-paper-style {
+    background: #fffdf9; /* Ivory cream color */
+    padding: 35px 25px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 440px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    border: 3px double #ffb3b3;
+    transform: scale(0.85);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.popup-overlay.active .popup-content.letter-paper-style {
+    transform: scale(1);
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    font-size: 2rem;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #ff7675;
+}
+
+/* Text on top layout system */
+.env-content {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.env-content h3 {
+    font-size: 1.4rem;
+    color: #d63031;
+    margin-bottom: 12px;
+}
+
+/* Text message styling above the media */
+.env-msg {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-family: 'Poppins', sans-serif;
+    padding: 0 5px;
+}
+
+/* ==========================================================================
+   6. IMAGE FRAMING & SMART PORTRAIT VIDEO COMPONENT
+   ========================================================================== */
+.single-image-layout img {
+    max-width: 95% !important;
+    width: auto !important;
+    height: 250px !important;
+    object-fit: contain !important;
+    border-radius: 12px;
+    border: 5px solid #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+    margin: 5px auto;
+    display: block;
+}
+
+/* Smart Phone Portrait Video Box Wrapper */
+.popup-video-wrapper {
+    width: 100%;
+    max-width: 280px; /* Slimmer portrait sizing to match vertical reels */
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    background: #000;
+    margin: 5px auto;
+    border: 4px solid #fff;
+}
+
+.popup-video-wrapper video {
+    display: block;
+    width: 100%;
+}
+
+/* ==========================================================================
+   7. NAVIGATION UTILITIES BUTTONS
+   ========================================================================== */
+.story-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #e84393;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(232, 67, 147, 0.25);
+}
+
+.nav-btn:hover {
+    background: #pink;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(232, 67, 147, 0.4);
+}
+
+.btn-secondary {
+    background: white;
+    color: #e84393;
+    border: 2px solid #e84393;
+    box-shadow: none;
+}
+
+.btn-secondary:hover {
+    background: #fff0f5;
+    color: #d63031;
+    border-color: #d63031;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   8. MOBILE RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 768px) {
+    .romantic-envelope-wrapper {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 30px 20px;
+    }
+    .hero-section h1 {
+        font-size: 3.2rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .romantic-envelope-wrapper {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 20px 12px;
+    }
+    .envelope-real {
+        width: 140px;
+        height: 95px;
+    }
+    .envelope-flap {
+        border-left-width: 70px;
+        border-right-width: 70px;
+        border-top-width: 55px;
+    }
+    .envelope-front {
+        border-left-width: 70px;
+        border-right-width: 70px;
+        border-bottom-width: 50px;
+    }
+    .heart-sticker {
+        top: 40px;
+        font-size: 1.3rem;
+    }
+    .envelope-tag {
+        font-size: 0.85rem;
+        padding: 4px 10px;
+    }
+    .popup-content.letter-paper-style {
+        padding: 25px 15px;
+    }
+    .single-image-layout img {
+        height: 200px !important;
+    }
+}
